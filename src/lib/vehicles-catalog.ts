@@ -1,0 +1,28 @@
+/** Common models on Egyptian roads, used to recognise speech and to suggest while typing. */
+export const CATALOG: { brand: string; aliases: string[]; models: Record<string, string[]> }[] = [
+  { brand: "ميتسوبيشي", aliases: ["mitsubishi", "متسوبيشي"], models: { لانسر: ["lancer"], إكليبس: ["eclipse", "اكليبس"], باجيرو: ["pajero"], أتراج: ["attrage", "اتراج"], ميراج: ["mirage"] } },
+  { brand: "تويوتا", aliases: ["toyota"], models: { كورولا: ["corolla", "كرولا"], ياريس: ["yaris"], فورتشنر: ["fortuner"], كامري: ["camry"], هايلكس: ["hilux"] } },
+  { brand: "هيونداي", aliases: ["hyundai", "هيونداى", "هونداي"], models: { إلنترا: ["elantra", "النترا"], أكسنت: ["accent", "اكسنت"], فيرنا: ["verna"], توسان: ["tucson"], ماتريكس: ["matrix"], i10: ["اي 10"] } },
+  { brand: "نيسان", aliases: ["nissan"], models: { صني: ["sunny"], سنترا: ["sentra"], قشقاي: ["qashqai"], جوك: ["juke"], تيدا: ["tiida"] } },
+  { brand: "كيا", aliases: ["kia"], models: { سيراتو: ["cerato"], سبورتاج: ["sportage"], ريو: ["rio"], بيكانتو: ["picanto"], كارينز: ["carens"] } },
+  { brand: "شيفروليه", aliases: ["chevrolet", "شيفورليه", "شفروليه"], models: { أوبترا: ["optra", "اوبترا"], لانوس: ["lanos"], أفيو: ["aveo", "افيو"], كروز: ["cruze"], "ديماكس": ["d-max", "dmax"] } },
+  { brand: "هوندا", aliases: ["honda"], models: { سيفيك: ["civic"], سيتي: ["city"], أكورد: ["accord", "اكورد"] } },
+  { brand: "رينو", aliases: ["renault"], models: { لوجان: ["logan"], داستر: ["duster"], ميجان: ["megane"], سانديرو: ["sandero"], كادجار: ["kadjar"] } },
+  { brand: "فيات", aliases: ["fiat"], models: { تيبو: ["tipo"], بونتو: ["punto"], "128": [], أونو: ["uno", "اونو"] } },
+  { brand: "سكودا", aliases: ["skoda"], models: { أوكتافيا: ["octavia", "اوكتافيا"], فابيا: ["fabia"], سوبيرب: ["superb"], كودياك: ["kodiaq"] } },
+  { brand: "فولكس فاجن", aliases: ["volkswagen", "vw"], models: { جولف: ["golf"], باسات: ["passat"], جيتا: ["jetta"], تيجوان: ["tiguan"] } },
+  { brand: "بيجو", aliases: ["peugeot"], models: { "301": [], "3008": [], "508": [], "206": [] } },
+  { brand: "أوبل", aliases: ["opel", "اوبل"], models: { أسترا: ["astra", "استرا"], كورسا: ["corsa"], إنسيجنيا: ["insignia", "انسيجنيا"] } },
+  { brand: "مرسيدس", aliases: ["mercedes"], models: {} },
+  { brand: "بي إم دبليو", aliases: ["bmw", "بي ام"], models: {} },
+  { brand: "إم جي", aliases: ["mg", "ام جي"], models: { "MG5": [], "MG6": [], "ZS": [] } },
+  { brand: "شيري", aliases: ["chery", "شيرى"], models: { تيجو: ["tiggo"], أريزو: ["arrizo", "اريزو"], إنفي: ["envy"] } },
+  { brand: "بي واي دي", aliases: ["byd"], models: { F3: [] } },
+  { brand: "لادا", aliases: ["lada"], models: { جرانتا: ["granta"], "2107": [] } },
+  { brand: "دايو", aliases: ["daewoo"], models: { نوبيرا: ["nubira"] } },
+  { brand: "سوزوكي", aliases: ["suzuki"], models: { سويفت: ["swift"], ماروتي: ["maruti"], فان: [] } },
+  { brand: "فورد", aliases: ["ford"], models: { فوكس: ["focus"], فييستا: ["fiesta"] } },
+  { brand: "سيات", aliases: ["seat"], models: { إيبيزا: ["ibiza"], ليون: ["leon"] } },
+  { brand: "جيب", aliases: ["jeep"], models: { شيروكي: ["cherokee"], رينيجيد: ["renegade"] } },
+];
+export const COLORS = ["أبيض", "أسود", "فضي", "رمادي", "أحمر", "أزرق", "كحلي", "نبيتي", "ذهبي", "بيج", "أخضر", "بني", "برتقالي", "أصفر", "شامبين", "زيتي"];

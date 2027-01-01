@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --color-bg: #0a0b0e;
+  --color-panel: #15171b;
+  --color-raised: #1d2025;
+  --color-hover: #24282e;
+  --color-line: #292d34;
+  --color-line-strong: #3a3f48;
+  --color-ink: #f3f2ef;
+  --color-muted: #a9adb5;
+  --color-faint: #8a8f99;
+  --color-amber: #ff8f2b;
+  --color-amber-hi: #ffa550;
+  --color-amber-ink: #1c0f02;
+  --color-good: #3fc46c;
+  --color-warn: #f5b93d;
+  --color-bad: #ff7468;
+  --color-info: #67aef5;
+
+  /* Chart series, validated as a set against --color-panel. */
+  --color-s1: #e76624;
+  --color-s2: #338ced;
+  --color-s3: #00a888;
+  --color-s4: #d28e05;
+
+  --shadow-pop: 0 24px 60px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-bg); -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans text-[15px] leading-relaxed antialiased; font-variant-numeric: tabular-nums; }
+  button, [role="button"], summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+  ::selection { background: rgb(255 143 43 / 0.35); }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog { color: inherit; }
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); cursor: pointer; }
+  input[type="number"]::-webkit-inner-spin-button { display: none; }
+}
+
+@layer components {
+  /* Lit from above, like everything else in the workshop. */
+  .panel { @apply rounded-2xl border border-line bg-panel; background-image: linear-gradient(180deg, #1a1d22, #141619 9rem); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 36px -24px rgb(0 0 0 / 0.9); }
+  .control {
+    @apply w-full min-h-11 rounded-lg border border-line-strong bg-bg px-3 py-2 text-ink placeholder:text-faint;
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+  }
+  .control:hover { border-color: #50565f; }
+  .control:focus { outline: none; border-color: var(--color-amber); box-shadow: 0 0 0 3px rgb(255 143 43 / 0.18); }
+  .control[aria-invalid="true"] { border-color: var(--color-bad); }
+  .control[data-uncertain="true"] { border-color: var(--color-warn); background: rgb(245 185 61 / 0.07); }
+  select.control {
+    appearance: none; padding-inline-end: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a9adb5' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: left 0.75rem center;
+  }
+  select.control option { background: var(--color-raised); }
+  .link { @apply text-amber-hi underline-offset-4 hover:underline; }
+
+  .page-enter { animation: page-in 0.32s var(--ease-out-soft); }
+  .skeleton { @apply rounded-lg; background: linear-gradient(100deg, #1a1d21 30%, #262a30 50%, #1a1d21 70%); background-size: 220% 100%; animation: shimmer 1.5s linear infinite; }
+
+  /* One warm work lamp over the page heading, and a cold street light from the far side. */
+  .lamp { background: radial-gradient(56rem 26rem at 82% -9rem, rgb(255 143 43 / 0.2), transparent 70%), radial-gradient(44rem 24rem at 4% -10rem, rgb(70 130 220 / 0.13), transparent 70%); }
+
+  .btn-primary { background-image: linear-gradient(180deg, #ffab57, #ff8420); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 8px 24px -8px rgb(255 132 32 / 0.65); }
+  .btn-primary:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 32px -6px rgb(255 132 32 / 0.85); }
+
+  /* Instrument cluster */
+  .cluster { background-image: radial-gradient(46rem 20rem at 50% 115%, rgb(255 143 43 / 0.17), transparent 70%), linear-gradient(180deg, #1b1e24, #0e1013); }
+  .dial-face { fill: #0c0e11; stroke: #2b3038; stroke-width: 2; }
+  .dial-arc { stroke-dasharray: 1; filter: drop-shadow(0 0 5px var(--tone)); animation: arc-in 1.3s var(--ease-out-soft) both; }
+  .dial-needle { transform-origin: 100px 100px; transform: rotate(var(--to)); animation: needle-in 1.3s var(--ease-out-soft) both; }
+  .odo-cell { position: relative; display: block; overflow: hidden; width: 1.85rem; height: 2.6rem; border-radius: 0.375rem; font-size: 1.6rem; font-weight: 700; line-height: 2.6rem; text-align: center; background: #050608; box-shadow: inset 0 0 0 1px #30353d; }
+  .odo-cell::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.75), transparent 32%, transparent 68%, rgb(0 0 0 / 0.75)); }
+  .odo-drum { display: block; transform: translateY(calc(var(--d) * -2.6rem)); animation: drum-in 1.2s var(--ease-out-soft) both; }
+  .odo-drum > span { display: block; height: 2.6rem; }
+
+  .garage-floor { background: radial-gradient(50% 90% at 62% 0, rgb(255 143 43 / 0.28), transparent 75%); }
+  .headlight { animation: ignite 1.5s 0.35s both; }
+  .bay { @apply relative block rounded-xl border border-line bg-bg/60 p-3.5 transition duration-200; }
+  .bay:hover { @apply border-line-strong bg-raised; transform: translateY(-2px); }
+  .rise { animation: page-in 0.5s var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  .mic-glow { background-image: linear-gradient(180deg, #ffb163, #ff7f1a); box-shadow: 0 0 28px -2px rgb(255 132 32 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+}
+
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes arc-in { from { stroke-dashoffset: 1; } }
+@keyframes needle-in { from { transform: rotate(-130deg); } }
+@keyframes drum-in { from { transform: translateY(0); } }
+@keyframes ignite { 0%, 12%, 20% { opacity: 0; } 15% { opacity: 0.7; } 100% { opacity: 1; } }
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .panel { background-image: none; box-shadow: none; }
+}
